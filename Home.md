@@ -47,7 +47,24 @@ codes:
     sess.run(tf.initialize_all_variables()) # initial all the variables (W,X etc) ,lazy initialize
     sess.run(h, {x: np.random.random(100,784)}). # fetches: h , feed: {}
 
-### 1.3 define the loss
+### 1.3 Traing the Graph
+
+define the loss
+
+build loss node using labels and **predition**
+
+   predction = tf.nn.softmax(...) # Output of neural network, 问题：predtion和fetches有什么区别
+   label = tf.placeholder(tf.float32, [100,10]) # number of classes: 10 #groundtruth 
+   cross_entropy = -tf.reduce_sum(label* tf.log(predction), axis=1)
+
+compute Gradients and train
+
+    train_step = tf.train.GradientDescentOptimizer(0.5).minimize(cross_entroy) #compute the gradient,  adds optimization operation 
+
+    session.run(train_step, feed_dict) # fetches: train_step ( predcition->loss->train_step(optimization ops))
+
+![image](https://user-images.githubusercontent.com/6679193/179666087-0ed45be1-8e5d-4b2d-b95d-83fe17efec0a.png)
+
 
 
 
