@@ -13,7 +13,7 @@ Big idea: express a numeric computation as a # flow graph
 
 ## 1. basic Graph 
 
-### define a  graph: one hidden layer that we are trying to define.
+### 1.1 define a  graph: one hidden layer that we are trying to define.
 
 types of nodes:
 
@@ -31,7 +31,7 @@ last node: h refers to op!
 tensorflow codes: 
 ![image](https://user-images.githubusercontent.com/6679193/179658240-f9ad57d7-2ab4-486c-a7f3-f5da12a5273d.png)
 
-### run the graph
+### 1.2 run the graph
 
 deploy the graph onto a **session**, a binding to a particular execution context (e.g CPU, GPU, google tensor processing unit)
 
@@ -47,7 +47,7 @@ codes:
     sess.run(tf.initialize_all_variables()) # initial all the variables (W,X etc) ,lazy initialize
     sess.run(h, {x: np.random.random(100,784)}). # fetches: h , feed: {}
 
-### define the loss
+### 1.3 define the loss
 
 
 
