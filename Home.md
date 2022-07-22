@@ -73,5 +73,8 @@ compute Gradients and train
 
 # References:
 
+斯坦福Tensorflow课程
 https://www.youtube.com/watch?v=PicxU81owCs
+DL相关资料汇总
+https://zhuanlan.zhihu.com/p/337548019 
 
